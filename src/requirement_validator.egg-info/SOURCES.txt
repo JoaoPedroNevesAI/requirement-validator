@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/requirement_validator.egg-info/PKG-INFO
+src/requirement_validator.egg-info/SOURCES.txt
+src/requirement_validator.egg-info/dependency_links.txt
+src/requirement_validator.egg-info/entry_points.txt
+src/requirement_validator.egg-info/requires.txt
+src/requirement_validator.egg-info/top_level.txt
+src/validator/__init__.py
+src/validator/__main__.py
+src/validator/cli.py
+src/validator/client.py
+src/validator/config.py
+src/validator/formatter.py
+src/validator/parser.py
+src/validator/schema.py
+tests/test_parser.py
