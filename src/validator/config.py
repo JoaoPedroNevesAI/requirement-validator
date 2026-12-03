@@ -14,4 +14,5 @@ if not GOOGLE_API_KEY:
     raise RuntimeError("GOOGLE_API_KEY não encontrada. Configure o arquivo .env.")
 
 def carregar_system_prompt() -> str:
-    return PROMPT_PATH.read_text(encoding="utf-8")
+    arquivo = os.getenv("PROMPT_FILE", "system_prompt.md")
+    return (BASE_DIR / "prompts" / arquivo).read_text(encoding="utf-8")

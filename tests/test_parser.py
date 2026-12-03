@@ -13,7 +13,7 @@ RESPOSTA_VALIDA = '''
   ],
   "completo": false,
   "perguntas_abertas": ["pergunta 1"],
-  "sugestao_reescrita": null
+  "sugestao_reescrita": {"user_story": "Como X, eu quero Y para Z", "criterios_aceite_gherkin": ["Dado A, Quando B, Então C"]}
 }
 '''
 
@@ -25,3 +25,8 @@ def test_parseia_resposta_valida():
 def test_rejeita_json_invalido():
     with pytest.raises(RespostaInvalidaError):
         parsear_resposta("isso não é json")
+
+def test_rejeita_resposta_incoerente():
+    incoerente = RESPOSTA_VALIDA.replace('"completo": false', '"completo": true')
+    with pytest.raises(RespostaInvalidaError):
+        parsear_resposta(incoerente)
